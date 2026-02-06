@@ -63,13 +63,13 @@ class DarajaMCPServer {
 
     // Initialize Daraja client
     const config: DarajaConfig = {
-      consumer_key: process.env.DARAJA_CONSUMER_KEY || '',
-      consumer_secret: process.env.DARAJA_CONSUMER_SECRET || '',
-      business_short_code: process.env.DARAJA_BUSINESS_SHORT_CODE || '',
-      pass_key: process.env.DARAJA_PASS_KEY || '',
+      consumer_key: process.env.DARAJA_CONSUMER_KEY || 'test_key',
+      consumer_secret: process.env.DARAJA_CONSUMER_SECRET || 'test_secret',
+      business_short_code: process.env.DARAJA_BUSINESS_SHORT_CODE || '174379',
+      pass_key: process.env.DARAJA_PASS_KEY || 'bfb279f9aa9bdbcf158e97dd71a467cd2e0c893059b10f78e6b72ada1ed2c919',
       environment: (process.env.DARAJA_ENVIRONMENT as 'sandbox' | 'production') || 'sandbox',
-      initiator_name: process.env.DARAJA_INITIATOR_NAME,
-      initiator_password: process.env.DARAJA_INITIATOR_PASSWORD
+      initiator_name: process.env.DARAJA_INITIATOR_NAME || 'test_initiator',
+      initiator_password: process.env.DARAJA_INITIATOR_PASSWORD || 'test_password'
     };
 
     this.darajaClient = new DarajaClient(config);
